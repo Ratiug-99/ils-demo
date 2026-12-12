@@ -44,6 +44,8 @@ ol{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid v
 .notes{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .notes ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .foot{font-size:13px;color:var(--muted)}
+.laptop{margin-top:-16px;font-size:15px;color:var(--muted)}
+.laptop b{color:var(--ink)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -58,6 +60,7 @@ ol{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid v
     <a class="btn" href="dashboard.html">Open the draft &rarr;</a>
     <span class="progress" id="progress" aria-live="polite"><b>0</b> of 0 looked at</span>
   </div>
+  <p class="laptop"><b>Best on a laptop.</b> The screens are built for 1366 px and wider; on a phone they scroll sideways.</p>
 
   <section aria-labelledby="h-reg">
     <h2 id="h-reg">The register: six screens</h2>
@@ -109,10 +112,9 @@ ol{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid v
     </ul>
   </div>
 
-  <p class="foot" id="foot">Rendered from the draft app on 24 Nov 2026. Invented sample data only; made by VisionIT.</p>
+  <p class="foot" id="foot">Built from the draft app (version b2132e3) on 12 Dec 2026, 264 pages. Invented sample data only; made by VisionIT.</p>
 </div>
 
-<script src="static/copy-data.js"></script>
 <script>
 (function () {
   var KEY = 'ils-review-ticks';
@@ -133,11 +135,6 @@ ol{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid v
     });
   });
   show();
-  var d = window.ILS_COPY;
-  if (d && d.built) {
-    var f = document.getElementById('foot');
-    f.textContent = 'Rendered from the draft app (version ' + d.built + ') on 24 Nov 2026, ' + d.pages.length + ' pages. Invented sample data only; made by VisionIT.';
-  }
 })();
 </script>
 
