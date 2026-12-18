@@ -967,3 +967,36 @@ details.lcn-more .lcc-body{padding-left:14px}
 .u-when{color:var(--ink-2)}.u-when:hover{color:var(--teal-text)}
 /* what a cost covers can be a sentence (a facility's share): it wraps under the number, the number does not */
 .el-cost .t-sub{white-space:normal;min-width:150px}
+/* design change requests (16 Dec 2026): the list, the re-check list on a request, the cards on LCN / failure mode / hazard pages */
+.ok-t{color:var(--teal-text);font-weight:700}
+.dcr-flow{margin:0 0 16px}
+.dcr-t td{vertical-align:top}
+.dcr-t td.lcns{min-width:90px}
+.rc-state{white-space:nowrap}
+.rc-group{margin:12px 0 4px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rc-group:first-child{margin-top:0}
+/* task requirements and the S3000L mapping (16 Dec 2026) */
+.s3k{margin:-4px 0 10px;font-size:12px;color:var(--ink-2)}
+.s3k .i{color:var(--slate);vertical-align:-2px}
+.s3k a{font-weight:700}
+.req-t td{vertical-align:top}
+.req-t .refs a{margin-right:6px}
+.req-just{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.s3k-t{table-layout:fixed}
+.s3k-t td{vertical-align:top}
+.s3k-t td.uof .t-sub{word-break:break-word}
+.s3k-t td.st{white-space:normal}
+.s3k-t .chip{white-space:normal;height:auto;min-height:23px;padding:2px 8px;line-height:1.25}
+.s3k-t tr.none td{color:var(--muted)}
+.s3k-t tr.none td .t-title{color:var(--ink-2)}
+/* a row opened from a list screen's "Mapped to S3000L" line lands below the top bar and the sticky table head, marked */
+.s3k-t tbody tr{scroll-margin-top:calc(var(--top) + 48px)}
+.s3k-t tbody tr:target td{background:var(--teal-50)}
+a.stat .foot.req,a.stat:hover .foot.req{color:var(--teal-text)}
+/* About this draft: the working assumptions, first thing in the panel */
+.assume{margin-top:16px}
+.assume-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:4px 0 0}
+.assume-list dt{font-weight:800;color:var(--ink)}
+.assume-list dd{margin:2px 0 0;color:var(--ink-2);font-size:14px}
+.assume-list .chip{margin-left:4px;vertical-align:1px}
+@media (max-width:900px){.assume-list{grid-template-columns:minmax(0,1fr)}}

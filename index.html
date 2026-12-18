@@ -46,6 +46,13 @@ ol{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid v
 .foot{font-size:13px;color:var(--muted)}
 .laptop{margin-top:-16px;font-size:15px;color:var(--muted)}
 .laptop b{color:var(--ink)}
+.assume .lead{font-size:15px}
+.assume dl{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 16px}
+.assume dl div{padding:10px 0;border-top:1px solid var(--line)}
+.assume dl div:first-child{border-top:0}
+.assume dt{font-weight:800}
+.assume dd{margin:2px 0 0;color:var(--muted);font-size:15px}
+.tag.assumed{background:var(--orange-soft);color:var(--orange-text)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -62,6 +69,11 @@ ol{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid v
   </div>
   <p class="laptop"><b>Best on a laptop.</b> The screens are built for 1366 px and wider; on a phone they scroll sideways.</p>
 
+  <section aria-labelledby="h-assume" class="assume" id="assumptions">
+    <h2 id="h-assume">Our working assumptions</h2>
+    <p class="lead">Nobody has answered these yet, so the draft is built on them. Each one is assumed: tell us what to change.</p><dl><div><dt>Who uses it first?</dt><dd>The manufacturer&#x27;s ILS engineers on the first project: one person enters a record, another approves it; the customer&#x27;s lead reviews. <span class="tag assumed">assumed, change me</span></dd></div><div><dt>Which fleet first?</dt><dd>The first project that has ILS in its contract, one assembly at a time, starting with the bogie. A second project reuses this register. <span class="tag assumed">assumed, change me</span></dd></div><div><dt>What output?</dt><dd>The delivery pack from approved records: LCN register, failures and hazards, repair decisions, task requirements and tasks, spares and cost per LCN, in Excel and JSON. <span class="tag assumed">assumed, change me</span></dd></div><div><dt>By when?</dt><dd>A working draft now. Real parts once a parts catalogue or engineering bill of materials arrives; a link to the maintenance system later, a spreadsheet import until then. <span class="tag assumed">assumed, change me</span></dd></div></dl>
+  </section>
+
   <section aria-labelledby="h-reg">
     <h2 id="h-reg">The register</h2>
     <ol>
@@ -74,8 +86,12 @@ ol{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid v
       <li class="row"><input type="checkbox" id="c-fail" aria-labelledby="l-fail"><div><a id="l-fail" href="failures.html">Failures and hazards</a><p class="what">Failure modes with predicted and observed rates kept apart; hazards wait for a named person.</p></div></li>
       <li class="row"><input type="checkbox" id="c-rep" aria-labelledby="l-rep"><div><a id="l-rep" href="repair.html">Repair options</a><p class="what">Options per position with cost and turnaround, and the decision a person made.</p></div></li>
       <li class="row"><input type="checkbox" id="c-task" aria-labelledby="l-task"><div><a id="l-task" href="tasks.html">Task library</a><p class="what">How each task is done (a short task description, time, spare parts, support elements) and where and how often per LCN. The work card itself belongs to the maintenance system.</p></div></li>
+      <li class="row"><input type="checkbox" id="c-req" aria-labelledby="l-req"><div><a id="l-req" href="requirements.html">Task requirements</a><p class="what">What maintenance must achieve at each LCN and why (its failure modes, hazards, or a maker's rule), and the task at LCN that meets it. One frame weld check has no task yet.</p></div></li>
+      <li class="row"><input type="checkbox" id="c-req1" aria-labelledby="l-req1"><div><a id="l-req1" href="r-task_requirement-TR-003.html">One task requirement: TR-003, brake pad wear</a><p class="what">From the failure mode and the hazard it answers to the task at LCN that satisfies it. The LCN page lists the requirements there too.</p></div></li>
       <li class="row"><input type="checkbox" id="c-pack" aria-labelledby="l-pack"><div><a id="l-pack" href="pack.html">Provisioning pack</a><p class="what">Spares quantities worked out from the figures, and what goes into the delivery pack.</p></div></li>
       <li class="row"><input type="checkbox" id="c-lcc" aria-labelledby="l-lcc"><div><a id="l-lcc" href="lcc.html">Life-cycle cost</a><p class="what">Predicted cost per LCN over 10 years, rolled up to the whole bogie. Hover a figure for how it is worked out; open a row (try MB.BC.BP, brake pad) for what goes into it.</p></div></li>
+      <li class="row"><input type="checkbox" id="c-dcr" aria-labelledby="l-dcr"><div><a id="l-dcr" href="changes.html">Design change requests</a><p class="what">When the analysis says the design should change: what was found, the change proposed at which LCNs, and the outcome. One accepted (speed sensor), one rejected on cost (earthing brush).</p></div></li>
+      <li class="row"><input type="checkbox" id="c-dcr1" aria-labelledby="l-dcr1"><div><a id="l-dcr1" href="r-design_change-DCR-001.html">One design change: DCR-001, speed sensor</a><p class="what">The records to re-check after an accepted change. Each one shows in What is missing until a newer revision of it is approved.</p></div></li>
     </ol>
   </section>
 
@@ -97,6 +113,7 @@ ol{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid v
     <ol>
       <li class="row"><input type="checkbox" id="c-rev" aria-labelledby="l-rev"><div><a id="l-rev" href="review.html">Review queue</a><p class="what">Drafts waiting for a second person, grouped by where they came from.</p></div></li>
       <li class="row"><input type="checkbox" id="c-aud" aria-labelledby="l-aud"><div><a id="l-aud" href="audit.html">Audit trail</a><p class="what">Who did what and when, VisBo included.</p></div></li>
+      <li class="row"><input type="checkbox" id="c-s3k" aria-labelledby="l-s3k"><div><a id="l-s3k" href="s3000l.html">Mapped to S3000L</a><p class="what">The 41 units of the public S3000L data model, each with our records and fields: mapped, partly, or not in this draft. For discussion; no exchange file is made.</p></div></li>
     </ol>
   </section>
 
@@ -112,7 +129,7 @@ ol{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid v
     </ul>
   </div>
 
-  <p class="foot" id="foot">Built from the draft app (version dd52463) on 14 Dec 2026, 264 pages. Invented sample data only; made by VisionIT.</p>
+  <p class="foot" id="foot">Built from the draft app (version 6ad5cb4) on 16 Dec 2026, 290 pages. Invented sample data only; made by VisionIT.</p>
 </div>
 
 <script>
